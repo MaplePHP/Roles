@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace MaplePHP\Roles;
@@ -24,7 +25,7 @@ class Role implements RoleInterface
      */
     public function __construct(?int $userRole = null)
     {
-        if (!is_null($userRole)) {
+        if ($userRole !== null) {
             $this->setUserRole($userRole);
         }
     }
@@ -87,7 +88,7 @@ class Role implements RoleInterface
      */
     public function getPermission(int $roleKey): object
     {
-        if (is_null($this->userRole)) {
+        if ($this->userRole === null) {
             throw new RolesException("You need to specify the current users role with @setUserRole or the @constructer.", 1);
         }
         $this->validateRole($roleKey);

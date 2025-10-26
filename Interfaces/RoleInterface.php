@@ -17,7 +17,7 @@ interface RoleInterface
      * @param string|null   $queryStr r=1&i=1&u=1&d=1
      */
     public function set(array|int $roleKey, ?string $queryStr = null): void;
-    
+
     /**
      * Get role int number from role key
      * @param  string $roleTitle

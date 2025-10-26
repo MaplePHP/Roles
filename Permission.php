@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace MaplePHP\Roles;
@@ -95,11 +96,11 @@ class Permission implements PermissionInterface
      */
     final protected function propagate(?string $propagate = null): void
     {
-        if (!is_null($propagate)) {
+        if ($propagate !== null) {
             parse_str($propagate, $arr);
             foreach ($arr as $role => $permInt) {
                 $roleMethod = $this->getSymlink($role);
-                if (is_null($roleMethod)) {
+                if ($roleMethod === null) {
                     $roleMethod = $role;
                 }
                 if (method_exists($this, $roleMethod)) {
