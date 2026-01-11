@@ -4,11 +4,11 @@ namespace MaplePHP\Roles\Interfaces;
 
 interface PermissionInterface
 {
-   /**
-     * Add read permission
-     * @param  int $role
-     * @return self
-     */
+    /**
+      * Add read permission
+      * @param  int $role
+      * @return self
+      */
     public function read(int $role): self;
 
     /**
